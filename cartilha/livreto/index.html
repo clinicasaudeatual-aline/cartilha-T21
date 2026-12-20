@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia da Mãe T21: livreto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#3E605C;--grafite:#22312F;--amarelo:#F2C230;--rosa:#D9667E;--azul:#3B6CB0;--papel:#FFFDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--verde);color:#fff;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 6px;padding-top:max(10px,env(safe-area-inset-top))}
+header h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;line-height:1.1}
+header h1 small{display:block;font-family:"Atkinson Hyperlegible";font-weight:400;font-size:12px;opacity:.85}
+.meias{height:6px;background:repeating-linear-gradient(90deg,var(--amarelo) 0 22px,var(--rosa) 22px 44px,var(--azul) 44px 66px,#fff 66px 88px)}
+.palco{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0;position:relative}
+.livro{position:relative;perspective:2200px;height:100%;max-width:100%;aspect-ratio:1050/1488}
+.pg{position:absolute;inset:0;border-radius:4px 10px 10px 4px;overflow:hidden;background:var(--papel);box-shadow:0 10px 30px rgba(0,0,0,.35);transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),box-shadow .7s}
+.pg img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 6%);pointer-events:none}
+.pg.virada{transform:rotateY(-178deg);box-shadow:none}
+.pg.escondida{visibility:hidden}
+.zona{position:absolute;top:0;bottom:0;width:38%;z-index:50;cursor:pointer;background:none;border:0}
+.zona.esq{left:0}.zona.dir{right:0}
+nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+nav button,.bt{font:600 15px Fredoka,sans-serif;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+nav button{background:#fff;color:var(--grafite);min-width:48px}
+nav button:disabled{opacity:.35;cursor:default}
+.cont{min-width:70px;text-align:center;font-size:14px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.bt{background:var(--amarelo);color:var(--grafite);text-decoration:none;font-size:13px;padding:8px 12px;white-space:nowrap}
+.bt.claro{background:rgba(255,255,255,.15);color:#fff}
+.dica{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(34,49,47,.88);padding:8px 14px;border-radius:999px;font-size:13px;z-index:60;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.metodo{font-size:11px;text-align:center;opacity:.8;padding:0 12px 6px}
+@media (max-width:420px){header h1{font-size:15px}.bt{font-size:12px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Guia da Mãe T21<small>Motivos pra Sorrir · livreto</small></h1>
+  <div class="acoes">
+    <a class="bt" id="zap" target="_blank" rel="noopener">Mandar para outra mãe</a>
+    <a class="bt claro" href="../guia/" target="_blank" rel="noopener">Ler em texto</a>
+  </div>
+</header>
+<div class="meias" aria-hidden="true"></div>
+<main class="palco">
+  <div class="livro" id="livro" aria-live="polite"></div>
+  <div class="dica" id="dica">Toque ou arraste para passar a página</div>
+</main>
+<nav>
+  <button id="ant" aria-label="Página anterior">‹</button>
+  <span class="cont" id="cont">1 / 39</span>
+  <button id="prox" aria-label="Próxima página">›</button>
+</nav>
+<p class="metodo">Faz parte do método Respirar Bem e Crescer Bem, desenvolvido pela Dra. Aline Carneiro · CRO-GO 7889</p>
+<script>
+(function(){
+  var TOTAL=39, atual=0, livro=document.getElementById('livro'), pags=[];
+  for(var i=0;i<TOTAL;i++){
+    var d=document.createElement('div');d.className='pg';d.style.zIndex=TOTAL-i;
+    var im=document.createElement('img');
+    im.src='p/pg-'+String(i+1).padStart(2,'0')+'.jpg';
+    im.alt='Página '+(i+1)+' do Guia da Mãe T21';
+    im.loading=i<3?'eager':'lazy';
+    d.appendChild(im);livro.appendChild(d);pags.push(d);
+  }
+  var ze=document.createElement('button');ze.className='zona esq';ze.setAttribute('aria-label','Página anterior');
+  var zd=document.createElement('button');zd.className='zona dir';zd.setAttribute('aria-label','Próxima página');
+  livro.appendChild(ze);livro.appendChild(zd);
+  var cont=document.getElementById('cont'),ant=document.getElementById('ant'),prox=document.getElementById('prox');
+  function atualiza(){
+    pags.forEach(function(p,i){
+      p.classList.toggle('virada',i<atual);
+      p.classList.toggle('escondida',i<atual-1||i>atual+2);
+      p.style.zIndex=i<atual?(TOTAL*2+i):(TOTAL-i);
+    });
+    cont.textContent=(atual+1)+' / '+TOTAL;
+    ant.disabled=atual===0;prox.disabled=atual===TOTAL-1;
+    try{history.replaceState(null,'','#p'+(atual+1))}catch(e){}
+  }
+  function vai(n){n=Math.max(0,Math.min(TOTAL-1,n));if(n===atual)return;atual=n;atualiza();some()}
+  function some(){document.getElementById('dica').style.opacity=0}
+  ant.onclick=function(){vai(atual-1)};prox.onclick=function(){vai(atual+1)};
+  ze.onclick=function(){vai(atual-1)};zd.onclick=function(){vai(atual+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')vai(atual+1);if(e.key==='ArrowLeft')vai(atual-1)});
+  var x0=null;
+  livro.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  livro.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(atual+(dx<0?1:-1))}x0=null},{passive:true});
+  var m=/#p(\d+)/.exec(location.hash);if(m)atual=Math.min(TOTAL-1,Math.max(0,+m[1]-1));
+  atualiza();setTimeout(some,4500);
+  var link=new URL('../',location.href).href;
+  document.getElementById('zap').href='https://wa.me/?text='+encodeURIComponent('Mãe, olha que cartilha linda sobre a saúde da boca das crianças com síndrome de Down. É gratuita e dá para ler como um livrinho: '+link);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia da Mãe T21</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600&display=swap">
+<style>
+/* VOICE everyday, acolhedor: uma conversa de mãe para mãe, assinada pela Dra. Aline
+   IDEA o livrinho que a mãe guarda na bolsa: capa da identidade T21, perguntas dela em destaque, respostas curtas
+   PICTURE capa verde com a caricatura e a faixa de meias; no miolo, o desenho boca-respiração-postura e a foto do Arthur
+   COLOUR papel #FFFDF8, grafite, verde do avental dominante; azul, amarelo e rosa marcam as seções
+   TYPE Fredoka nos títulos e perguntas + Atkinson Hyperlegible no texto, Caveat na assinatura
+   LAYOUT coluna de leitura de 720px; sumário em grade de cartões; no A5 cada seção abre página e as capas sangram */
+:root{color-scheme:light;--papel:#FFFDF8;--grafite:#22312F;--verde:#3E605C;--azul:#3B6CB0;--amarelo:#F2C230;--rosa:#D9667E;--pessego:#F2C9B0;--linha:#D9E2DF;--suave:#EEF3F1;
+--disp:"Fredoka","Nunito",system-ui,sans-serif;--txt:"Atkinson Hyperlegible","Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--papel)}
+body{color:var(--grafite);font:17px/1.6 var(--txt);margin:0;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.col{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0}
+.c-azul{--c:var(--azul);--ct:#fff;--tint:#E8EFF9;--ink:#2D5592}
+.c-amarelo{--c:var(--amarelo);--ct:var(--grafite);--tint:#FDF5D8;--ink:#7A5B00}
+.c-rosa{--c:var(--rosa);--ct:#fff;--tint:#FBEAEE;--ink:#A33E56}
+.c-verde{--c:var(--verde);--ct:#fff;--tint:#E6EFEC;--ink:var(--verde)}
+
+/* capa */
+.capa{background:var(--verde);color:var(--papel);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+.capa .col{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end}
+.marca{display:inline-flex;align-items:flex-start;gap:7px;font:700 64px/.85 var(--disp)}
+.dots{display:grid;gap:6px;padding-top:6px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.d1{background:var(--azul)}.d2{background:var(--amarelo)}.d3{background:var(--rosa)}
+.sub-marca{font:600 18px var(--disp);color:var(--amarelo);margin:10px 0 0}
+.capa h1{font-size:clamp(40px,7vw,60px);margin-top:18px}
+.capa .lead{margin:10px 0 0;max-width:36ch;color:#E6EFEC;font-size:18px}
+.credito{margin:18px 0 0;max-width:40ch;color:#E6EFEC;font-size:15px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.credito b{color:#fff}
+.assina{font:600 30px "Caveat",cursive;color:var(--amarelo);margin:8px 0 22px}
+.capa img{width:clamp(130px,22vw,220px);display:block;border-radius:16px 16px 0 0;background:var(--papel)}
+.meias{height:14px;display:grid;grid-template-columns:1fr 1fr}
+.meias span:first-child{background:repeating-linear-gradient(90deg,#E5484D 0 14px,#F59A23 14px 28px,var(--amarelo) 28px 42px,#4FAE5B 42px 56px,var(--azul) 56px 70px,#7B5CB8 70px 84px)}
+.meias span:last-child{background-color:#fff;background-image:radial-gradient(circle,#E5484D 3px,transparent 3.5px),radial-gradient(circle,var(--azul) 3px,transparent 3.5px),radial-gradient(circle,#4FAE5B 3px,transparent 3.5px);background-size:30px 14px;background-position:4px 1px,14px 1px,24px 1px}
+
+/* sumário */
+.sumario{padding-block:36px 8px}
+.sumario h2{font-size:28px;color:var(--verde)}
+.sumario p{margin:6px 0 16px;color:#4C5D5A}
+.sumario ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.sumario a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--tint);color:var(--grafite);text-decoration:none;font:500 16px/1.25 var(--disp);min-height:48px}
+.sumario a:hover{outline:2px solid var(--c)}
+.num{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--ct);font:700 16px var(--disp)}
+
+/* seções */
+.sec{padding-block:34px 6px}
+.cab{display:flex;gap:14px;align-items:center;border-bottom:4px solid var(--c);padding-bottom:12px;margin-bottom:6px}
+.cab .num{width:48px;height:48px;font-size:22px}
+.cab h2{font-size:clamp(26px,4.2vw,34px);color:var(--verde)}
+.sec:not(:has(.num)) .cab h2{font-size:clamp(28px,4.6vw,38px)}
+.txt>p{margin:14px 0}
+.qa{margin:20px 0;padding:2px 0 2px 16px;border-left:5px solid var(--c)}
+.q{font:600 19px/1.3 var(--disp);color:var(--ink);margin:0 0 6px}
+.a{margin:0}
+.txt h3{font-size:20px;color:var(--verde);margin:26px 0 8px}
+.txt ul,.txt ol{margin:8px 0 14px;padding-left:24px}
+.txt li{margin:5px 0}
+.txt li::marker{color:var(--ink);font-weight:700}
+li.chk{list-style:none;position:relative;margin-left:-4px;padding-left:34px}
+li.chk::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border:2px solid var(--verde);border-radius:6px;background:#fff}
+.tab{overflow-x:auto;margin:14px 0 18px;border-radius:12px;border:1px solid var(--linha)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4;background:#fff}
+th{background:var(--tint);color:var(--grafite);font:600 15px var(--disp);text-align:left;padding:10px 12px;border-bottom:2px solid var(--c)}
+td{padding:9px 12px;border-top:1px solid var(--linha);vertical-align:top}
+td:first-child{font-weight:700}
+.alerta{background:#FBEAEE;border-left:6px solid var(--rosa);border-radius:0 12px 12px 0;padding:12px 16px}
+.diag{margin:18px 0;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 14px 10px}
+.diag svg{width:100%;height:auto;display:block;max-height:340px}
+figcaption{font-size:14px;color:#4C5D5A;margin-top:8px}
+.foto{margin:18px 0;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:end}
+.foto img{border-radius:16px;display:block;width:100%}
+.topo-link{display:inline-block;margin:10px 0 0;font:500 14px var(--disp);color:var(--verde)}
+
+/* contracapa */
+.contra{background:var(--verde);color:#E6EFEC;padding-block:40px;margin-top:40px}
+.contra .col{display:grid;gap:10px}
+.contra .marca{color:var(--papel);font-size:48px}
+.contra p{margin:0;max-width:52ch}
+.contra b{color:#fff}
+.contra .assina{margin:4px 0 0}
+.contra small{font-size:13px;opacity:.85}
+@media(max-width:600px){.capa .col{grid-template-columns:1fr}.capa img{width:150px;justify-self:end;margin-top:-10px}.marca{font-size:52px}.foto{grid-template-columns:1fr}.foto img{max-width:260px}}
+
+.notas{display:none}
+/* impressão A5 */
+@page{size:A5;margin:11mm 11mm 14mm;
+  @bottom-left{content:"Guia da Mãe · Método Respirar Bem e Crescer Bem";font:8pt "Atkinson Hyperlegible",sans-serif;color:#5B6B68}
+  @bottom-right{content:counter(page);font:600 9pt Fredoka,sans-serif;color:#3E605C}}
+@page capa{margin:0}
+@media print{
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.42}
+  .g{padding-left:0;padding-right:0}
+  .col{max-width:none}
+  .capa-p{page:capa;height:210mm;display:flex;flex-direction:column;background:var(--verde);break-after:page}
+  .capa{flex:1;padding:16mm 12mm 0;margin:0;display:flex;flex-direction:column}
+  .capa .col{flex:1;grid-template-columns:1fr;align-content:space-between}
+  .capa img{width:56mm;justify-self:center;border-radius:14px 14px 0 0}
+  .capa h1{font-size:40pt}
+  .marca{font-size:52pt}
+  .capa .lead{font-size:12.5pt}
+  .credito{font-size:10pt}
+  .assina{font-size:21pt;margin-bottom:6mm}
+  .meias{height:5mm}
+  .sumario{padding:0;break-after:page}
+  .sumario p{display:none}
+  .sumario ol{grid-template-columns:1fr;gap:1.5mm}
+  .sumario a{min-height:0;padding:1.1mm 3mm;font-size:10.5pt}
+  .sumario .num{width:7mm;height:7mm;font-size:10pt}
+  .sec{break-before:page;padding:0}
+  .cab .num{width:11mm;height:11mm;font-size:15pt}
+  .cab h2{font-size:19pt!important}
+  .qa{margin:2.8mm 0;break-inside:avoid}
+  .q{font-size:11.5pt}
+  .txt>p{margin:3mm 0}
+  .txt h3{font-size:12.5pt;margin:5mm 0 2mm;break-after:avoid}
+  .txt ul,.txt ol{margin:1.5mm 0 3mm}
+  .txt li{margin:1mm 0}
+  li.chk::before{width:3.6mm;height:3.6mm;top:.6mm}
+  li.chk{padding-left:7mm}
+  .tab{overflow:visible;border-radius:6px;margin:3mm 0}
+  table{font-size:8.6pt;line-height:1.3}
+  th{font-size:8.8pt;padding:1.6mm 2mm}
+  td{padding:1.5mm 2mm}
+  tr{break-inside:avoid}
+  .diag{padding:2mm;break-inside:avoid}
+  .diag svg{width:auto;height:40mm;max-height:none;margin:0 auto}
+  .diag{margin:2mm 0}
+  .diag figcaption{margin-top:1mm}
+  .txt h3 + ul,.txt h3 + .tab{break-inside:avoid}
+  figcaption{font-size:8.6pt}
+  .foto{grid-template-columns:34mm 1fr;break-inside:avoid;margin:3mm 0}
+  .topo-link{display:none}
+  .notas{display:block;break-before:page}
+  .notas h2{font-size:19pt;color:var(--verde);border-bottom:4px solid var(--amarelo);padding-bottom:3mm}
+  .notas p{margin:3mm 0 0;color:#4C5D5A}
+  table.form td{height:11mm}
+  table.form td:first-child{width:30%}
+  .linhas{margin-top:4mm}
+  .linhas i{display:block;height:9mm;border-bottom:.3mm solid #C9D6D2}
+  .contra-p{page:capa;break-before:page;height:210mm;display:flex;flex-direction:column;justify-content:flex-end;background:var(--verde)}
+  .contra{margin:0;padding:12mm}
+  .contra .marca{font-size:40pt}
+}
+</style>
+
+<div class="capa-p">
+<header class="capa g">
+  <div class="col">
+    <div>
+      <div class="marca">T21<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <p class="sub-marca">Motivos pra Sorrir</p>
+      <h1>Guia da Mãe</h1>
+      <p class="lead"><strong>O cuidado com a boca do seu filho com síndrome de Down, do bebê ao adulto.</strong> As perguntas que toda mãe faz sobre a boca, a respiração e o crescimento, com respostas curtas.</p>
+      <p class="credito">Este guia faz parte do método <b>Respirar Bem e Crescer Bem</b>, desenvolvido pela <b>Dra. Aline Carneiro</b>.<br>CRO-GO 7889</p>
+      <p class="assina">Uma fase de cada vez</p>
+    </div>
+    <figure class="capa-foto car"><img src="retrato.jpg" alt="Dra. Aline Carneiro sorrindo, com o símbolo da acessibilidade ao fundo"><figcaption>Dra. Aline Carneiro<span class="cred">Especialista em Ortodontia e OPNE<br>CRO-GO: 7889</span></figcaption></figure>
+  </div>
+</header>
+<div class="meias" aria-hidden="true"><span></span><span></span></div>
+</div>
+
+<main>
+<nav class="sumario g" id="sumario" aria-label="Sumário"><div class="col">
+  <h2>Sumário</h2>
+  <p>Comece pela dúvida que está no seu coração hoje. Não precisa ler na ordem.</p>
+  <ol><li class="c-rosa"><a href="#s2"><span class="num">1</span><span>Recebi o diagnóstico. E agora?</span></a></li>
+<li class="c-verde"><a href="#s3"><span class="num">2</span><span>Amamentação</span></a></li>
+<li class="c-azul"><a href="#s4"><span class="num">3</span><span>Língua, boca aberta e respiração</span></a></li>
+<li class="c-amarelo"><a href="#s5"><span class="num">4</span><span>Os dentes</span></a></li>
+<li class="c-rosa"><a href="#s6"><span class="num">5</span><span>Mastigação e introdução alimentar</span></a></li>
+<li class="c-verde"><a href="#s7"><span class="num">6</span><span>Fala e comunicação</span></a></li>
+<li class="c-azul"><a href="#s8"><span class="num">7</span><span>Postura, rosto, mordida e sorriso</span></a></li>
+<li class="c-amarelo"><a href="#s9"><span class="num">8</span><span>Quando pensar em ortodontia?</span></a></li>
+<li class="c-rosa"><a href="#s10"><span class="num">9</span><span>Gengiva e higiene do dia a dia</span></a></li>
+<li class="c-verde"><a href="#s11"><span class="num">10</span><span>Quando a saúde do corpo conversa com a boca</span></a></li>
+<li class="c-azul"><a href="#s12"><span class="num">11</span><span>O dentista OPNE: um aliado da família</span></a></li>
+<li class="c-amarelo"><a href="#s13"><span class="num">12</span><span>Uma fase de cada vez</span></a></li>
+<li class="c-rosa"><a href="#s14"><span class="num">13</span><span>Seus direitos</span></a></li>
+<li class="c-verde"><a href="#s15"><span class="num">14</span><span>Rotina e sinais de alerta</span></a></li>
+<li class="c-azul"><a href="#s16"><span class="num">15</span><span>Valores que sustentam a família</span></a></li></ol>
+</div></nav>
+
+<div class="g"><div class="col">
+<section class="sec c-verde" id="s0"><header class="cab"><h2>Querida mãe</h2></header><div class="txt"><p>Você não está sozinha, e o sorriso do seu filho tem muitos motivos para existir.</p>
+<p>Este guia nasceu das perguntas que quase toda mãe faz nos primeiros dias depois do diagnóstico de síndrome de Down (trissomia do 21). Elas estão escritas aqui do jeito que costumam aparecer: com medo, com pressa, com amor.</p>
+<p>Cada resposta fala da boca, dos dentes, da amamentação, da mastigação, da fala, da respiração e da postura. Juntas, essas partes formam o <strong>sistema estomatognático</strong>, o conjunto que faz a criança sugar, comer, falar, respirar e sorrir.</p>
+<p>E em cada fase você vai encontrar um aliado: o <strong>dentista especialista em OPNE</strong> (Odontologia para Pacientes com Necessidades Especiais), que trabalha junto com o pediatra, o fonoaudiólogo e o fisioterapeuta para cuidar do seu filho desde o primeiro mês.</p></div><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-verde" id="s1"><header class="cab"><h2>Quem escreve este guia</h2></header><div class="txt">
+<p class="eu">Eu sou a <strong>Dra. Aline Carneiro</strong>.</p>
+<ul class="titulos"><li class="top"><b>Ortodontista</b><span>Especialista em Ortodontia, com registro no CFO</span></li><li class="top"><b>Especialista em OPNE</b><span>Odontologia para Pacientes com Necessidades Especiais, FO-UFG, com registro no CFO</span></li><li><b>Especialista em Endodontia</b><span>registro no CFO desde 2006</span></li><li><b>Placa Palatina de Memória</b><span>certificada no curso Desvendando a Placa Palatina de Memória (2025)</span></li><li><b>Laserterapia</b><span>habilitação reconhecida pelo CFO, FO-UFG (2023)</span></li><li><b>Sedação com óxido nitroso</b><span>habilitação em sedação consciente com óxido nitroso</span></li><li><b>Cuidado ao idoso</b><span>Odontologia e Gerontologia, Faculdade Sírio-Libanês (2024)</span></li><li><b>Especialização em Auditoria em Serviços de Saúde</b><span>FAC-Lions, 500 horas</span></li><li><b>Gestão em saúde</b><span>MBA em Gestão Empresarial pela FGV</span></li><li><b>Sempre estudando</b><span>mais de 1.400 horas em cursos, capacitações e congressos, com mais de 90 certificados</span></li><li><b>Cirurgiã-dentista</b><span>UFG, desde 2004 · CRO-GO 7889</span></li></ul>
+<p>Há mais de 23 anos eu cuido do que acontece na boca e no rosto enquanto a vida cresce: do bebê que aprende a mamar ao idoso que quer continuar sorrindo. Trabalho com ortodontia, ortopedia dos maxilares e atendimento a pessoas com necessidades especiais. A placa palatina é uma das minhas ferramentas; o meu cuidado é o caminho inteiro.</p>
+<p>Sou <strong>mãe de um quarteto fantástico</strong> e <strong>mãe atípica</strong>. Conheço por dentro o cansaço, as dúvidas e a sensação de sair de uma consulta com mais perguntas do que respostas. Foi desse lugar que nasceu este guia.</p>
+<p>Sou <strong>cristã</strong>. Acredito que cada criança tem o seu tempo, e é a fé que me sustenta para cuidar de cada família com paciência, verdade e alegria.</p>
+<blockquote class="vers">“Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida.”<cite>Salmo 23:6</cite></blockquote>
+<h3 class="hist-t">Minha história, uma fase de cada vez</h3>
+<div class="mural"><figure class="pol p-nascimento"><img src="nascimento.jpg" alt="Dra. Aline no hospital, abraçada ao filho recém-nascido"><figcaption><b>Nascimento</b><span>o começo de tudo</span></figcaption></figure><figure class="pol p-amamentacao"><img src="amamentacao.jpg" alt="Dra. Aline amamentando o bebê recém-nascido no hospital"><figcaption><b>Amamentação</b><span>o primeiro exercício da boca</span></figcaption></figure><figure class="pol p-dentista"><img src="dentista.jpg" alt="Dra. Aline de jaleco branco na porta da clínica"><figcaption><b>DENTISTA</b><span>há mais de 23 anos</span></figcaption></figure><figure class="pol p-atleta"><img src="atleta.jpg" alt="Dra. Aline de capacete ao lado da bicicleta numa trilha"><figcaption><b>Atleta amadora</b><span>corpo e mente em movimento</span></figcaption></figure><figure class="pol p-quarteto larga"><img src="quarteto.jpg" alt="Dra. Aline abraçada aos quatro filhos em um jardim"><figcaption><b>Mãe de um quarteto fantástico</b><span>meus quatro motivos pra sorrir</span></figcaption></figure><figure class="pol p-vovo larga"><img src="vovo.jpg" alt="Dra. Aline com os filhos e a mãe dela, a super vovó"><figcaption><b>Com a super vovó</b><span>minha mãe, que sustenta tudo</span></figcaption></figure><figure class="pol p-estudando"><img src="estudando.jpg" alt="Dra. Aline sorrindo, de vestido verde, em um evento de formação"><figcaption><b>Sempre estudando</b><span>em formação contínua</span></figcaption></figure><figure class="pol nota" aria-hidden="true"><p>Cada fase da minha vida me ensinou a olhar para a sua família com mais cuidado.</p><b>Uma fase de cada vez</b></figure></div>
+<p>Criei o método <strong>Respirar Bem e Crescer Bem</strong> para acompanhar a boca, a respiração e o crescimento do bebê ao adulto. Este guia é a primeira porta de entrada dele. Use-o com calma, uma fase de cada vez.</p></div><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-rosa" id="s2"><header class="cab"><span class="num">1</span><h2>Recebi o diagnóstico. E agora?</h2></header><div class="txt"><div class="qa"><p class="q">“Meu filho vai ter problemas na boca?”</p><p class="a">Algumas características são mais comuns na síndrome de Down: músculos do rosto mais "molinhos" (hipotonia), boca pequena, língua que fica para fora, dentes que nascem mais tarde. Nada disso é uma sentença. Com acompanhamento cedo, a maioria pode ser estimulada e cuidada.</p></div>
+<div class="qa"><p class="q">“Fiz algo de errado na gravidez?”</p><p class="a">Não. A trissomia do 21 acontece na formação das células, e nada do que você fez ou deixou de fazer causou isso.</p></div>
+<div class="qa"><p class="q">“Por onde eu começo?”</p><p class="a">Pelo colo, pelo vínculo e pela amamentação. Depois, peça ao pediatra os encaminhamentos para estimulação precoce: fonoaudiólogo, fisioterapeuta e dentista OPNE.</p></div>
+<div class="qa"><p class="q">“Dentista para um recém-nascido? Ele nem tem dente!”</p><p class="a">Sim. A primeira consulta não é para tratar, é para orientar: como amamentar, como estimular a boca, como limpar, o que observar. Quanto mais cedo, mais simples o cuidado.</p></div>
+<div class="qa"><p class="q">“Tenho medo de não dar conta.”</p><p class="a">Esse medo é comum e diz muito sobre o seu amor. Você não precisa saber tudo hoje. Este guia vai com você, uma fase de cada vez.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> A primeira consulta pode acontecer já nos primeiros meses de vida. O dentista avalia a boca do bebê, orienta a amamentação e começa a acompanhar o crescimento da face desde o início.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-verde" id="s3"><header class="cab"><span class="num">2</span><h2>Amamentação</h2></header><div class="txt"><div class="qa"><p class="q">“Meu bebê vai conseguir mamar no peito?”</p><p class="a">Na maioria das vezes, sim. Pode levar mais tempo para engrenar, e tudo bem. Mamar no peito é o primeiro e melhor exercício para os músculos da boca, da língua e da face.</p></div>
+<div class="qa"><p class="q">“Por que ele cansa e dorme no meio da mamada?”</p><p class="a">A hipotonia deixa a sucção mais fraca. Se houver problema no coração, o cansaço pode ser maior. Mamadas mais curtas e mais frequentes ajudam.</p></div>
+<div class="qa"><p class="q">“O que eu posso fazer para ajudar?”</p></div>
+<ul>
+<li>Deixe o bebê mais sentadinho, com a cabeça alinhada ao corpo.</li>
+<li>Apoie o queixo dele com a mão em "C" (posição de mão de bailarina), para firmar a pega.</li>
+<li>Ofereça o peito com a boca bem aberta, lábios para fora.</li>
+<li>Se o leite não sair com força, faça uma pequena ordenha antes.</li>
+</ul>
+<div class="qa"><p class="q">“E se ele precisar de mamadeira?”</p><p class="a">Tudo bem: em alguns casos a mamadeira e a chupeta são necessárias. O que prejudica é não acompanhar. Leve seu filho ao dentista. Ele avalia como estão a boca, a língua e o crescimento da face, e orienta o tipo de bico, a posição, o tempo e a frequência de uso, para a mamadeira ajudar sem atrapalhar o crescimento.</p><p class="a">Não existe bico milagroso: os estudos não mostram que o bico “ortodôntico” proteja mais que o comum. O que mais pesa é o tempo de uso. Quanto mais longo, maior o risco de mordida aberta e cruzada. Vá trocando pela colher e pelo copo e procure deixar a chupeta até os 3 anos. Nunca deixe o bebê dormir mamando deitado: favorece cárie, engasgo e infecção de ouvido.</p></div>
+<div class="qa"><p class="q">“Quem pode me ajudar com isso?”</p><p class="a">Banco de leite, fonoaudiólogo e dentista OPNE. O dentista avalia o frênulo da língua (teste da linguinha), o céu da boca e a postura da língua durante a mamada.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista avalia o freio da língua, o céu da boca e a força de sucção. Ele orienta a pega e, quando a mamadeira for necessária, o tipo de bico e o tempo de uso.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-azul" id="s4"><header class="cab"><span class="num">3</span><h2>Língua, boca aberta e respiração</h2></header><div class="txt"><div class="qa"><p class="q">“Por que a língua dele fica para fora? Ela é grande demais?”</p><p class="a">Quase sempre a língua tem tamanho normal. O que acontece é que a boca e o osso de cima (maxila) são menores, e os músculos estão mais relaxados. A língua não "cabe" e escorrega para frente.</p></div>
+<div class="qa"><p class="q">“Tem como melhorar?”</p><p class="a">Sim. Estimulação com toques no rosto e na boca, exercícios orientados pelo fonoaudiólogo e, em alguns casos, uma placa no céu da boca indicada pelo dentista OPNE (placa estimuladora, do método Castillo Morales) ajudam a língua a ficar dentro da boca.</p></div>
+<div class="qa"><p class="q">“Ele dorme de boca aberta e ronca. É normal?”</p><p class="a">Não é para ignorar. Respirar pela boca e roncar podem indicar amídalas ou adenoide grandes e apneia do sono, que é muito comum na síndrome de Down. Fale com o pediatra e com o otorrino.</p></div>
+<div class="qa"><p class="q">“O que a respiração tem a ver com os dentes?”</p><p class="a">Muito. Quem respira pela boca deixa a língua baixa, o céu da boca fica mais estreito e alto, a gengiva resseca e a mordida se desalinha. Respirar pelo nariz é o que ajuda a boca a crescer bem.</p></div>
+<figure class="diag">
+<svg viewBox="0 0 640 380" role="img" aria-labelledby="dt">
+<title id="dt">Respiração, língua e postura se influenciam e, juntas, guiam o crescimento do rosto e da mordida</title>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3E605C"/></marker></defs>
+<g stroke="#3E605C" stroke-width="3" fill="none" marker-end="url(#seta)" marker-start="url(#seta)">
+<path d="M240 92 Q320 60 400 92"/><path d="M150 170 Q130 250 200 290"/><path d="M490 170 Q510 250 440 290"/>
+</g>
+<g stroke="#3E605C" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#seta)">
+<path d="M200 140 L270 180"/><path d="M440 140 L370 180"/><path d="M320 290 L320 250"/>
+</g>
+<g font-family="Fredoka, Nunito, sans-serif" text-anchor="middle">
+<circle cx="150" cy="110" r="78" fill="#3B6CB0"/><text x="150" y="104" fill="#fff" font-size="21" font-weight="600">Respirar</text><text x="150" y="130" fill="#fff" font-size="17">pelo nariz</text>
+<circle cx="490" cy="110" r="78" fill="#F2C230"/><text x="490" y="104" fill="#22312F" font-size="21" font-weight="600">Língua</text><text x="490" y="130" fill="#22312F" font-size="17">no céu da boca</text>
+<circle cx="320" cy="318" r="56" fill="#D9667E"/><text x="320" y="314" fill="#fff" font-size="20" font-weight="600">Postura</text><text x="320" y="337" fill="#fff" font-size="15">cabeça e corpo</text>
+<rect x="240" y="180" width="160" height="66" rx="18" fill="#FFFDF8" stroke="#3E605C" stroke-width="2.5"/>
+<text x="320" y="207" fill="#22312F" font-size="17" font-weight="600">Rosto e mordida</text><text x="320" y="230" fill="#3E605C" font-size="15">crescem bem</text>
+</g></svg>
+<figcaption>Respirar pelo nariz, manter a língua no céu da boca e cuidar da postura: um ponto puxa o outro, e os três guiam o crescimento do rosto e da mordida. Por isso o cuidado é em equipe e começa nos primeiros meses.</figcaption>
+</figure></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista observa a posição da língua, os lábios e a respiração. Quando o ronco ou a boca aberta pedem investigação, ele encaminha ao otorrino.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-amarelo" id="s5"><header class="cab"><span class="num">4</span><h2>Os dentes</h2></header><div class="txt"><div class="qa"><p class="q">“Já passou de um ano e nenhum dente nasceu. Devo me preocupar?”</p><p class="a">Na síndrome de Down é comum o primeiro dente aparecer só entre 12 e 20 meses, e os dentes de leite se completarem por volta dos 4 a 5 anos. Os permanentes começam a nascer por volta dos 8 a 9 anos, e a ordem pode variar. Atraso, sozinho, não é doença. Mas vale checar a tireoide, que também atrasa os dentes.</p></div>
+<div class="qa"><p class="q">“Os dentes estão nascendo fora de ordem.”</p><p class="a">Isso também é frequente e costuma não ter problema. O dentista OPNE acompanha a sequência e o espaço na arcada.</p></div>
+<div class="qa"><p class="q">“O que pode ser diferente nos dentes dele?”</p></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>O que pode acontecer</th>
+<th>Como aparece</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dentes que não se formam (agenesia)</td>
+<td>Falta um dente, mais vezes o lateral de cima ou um pré-molar</td>
+<td>Radiografia no tempo certo e planejamento do espaço</td>
+</tr>
+<tr>
+<td>Dentes pequenos ou pontudos (microdontia, dente conoide)</td>
+<td>Espaços entre os dentes</td>
+<td>Acompanhar; na adolescência dá para restaurar a forma</td>
+</tr>
+<tr>
+<td>Esmalte mais frágil (hipoplasia)</td>
+<td>Manchas brancas ou amareladas, dente que quebra</td>
+<td>Flúor, selantes e consultas frequentes</td>
+</tr>
+<tr>
+<td>Dente de leite que não cai</td>
+<td>Dente permanente nasce atrás</td>
+<td>Avaliação para extração no momento certo</td>
+</tr>
+<tr>
+<td>Ranger os dentes (bruxismo)</td>
+<td>Barulho à noite, dentes gastos</td>
+<td>Investigar respiração e sono; proteger os dentes</td>
+</tr>
+</tbody>
+</table></div>
+<div class="qa"><p class="q">“Ele vai ter muita cárie?”</p><p class="a">Não necessariamente. Os estudos mostram que a cárie não é maior só por causa da síndrome. O risco aumenta com remédios adoçados, refluxo, boca seca, mamadeira noturna e dificuldade na escovação.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista acompanha a ordem e o tempo de nascimento dos dentes, os dentes que faltam ou mudam de forma e o risco de cárie em cada fase.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-rosa" id="s6"><header class="cab"><span class="num">5</span><h2>Mastigação e introdução alimentar</h2></header><div class="txt"><div class="qa"><p class="q">“Quando começo a comida?”</p><p class="a">Aos 6 meses, como as outras crianças, se o pediatra liberar. O que muda é o ritmo: pode demorar mais para aceitar texturas.</p></div>
+<div class="qa"><p class="q">“Ele engasga e cospe tudo. Volto para o liquidificador?”</p><p class="a">Não fique só na papinha batida. A boca aprende a mastigar mastigando. Avance aos poucos: amassado, depois pedaços macios, depois alimentos que pedem mordida. O fonoaudiólogo mostra o melhor jeito para o seu filho.</p></div>
+<div class="qa"><p class="q">“Por que ele come de boca aberta e engole sem mastigar?”</p><p class="a">Hipotonia, língua para frente e respiração pela boca dificultam fechar os lábios e triturar. A mordida desalinhada também atrapalha. Por isso dentista OPNE e fonoaudiólogo trabalham juntos.</p></div>
+<h3>Dicas para a hora da refeição</h3>
+<ul>
+<li>Sentado, com os pés apoiados e o tronco firme.</li>
+<li>Colher pequena, colocada no meio da língua, pressionando de leve.</li>
+<li>Copo aberto ou com canudo em vez de mamadeira, assim que possível.</li>
+<li>Evite a TV ligada: a criança precisa prestar atenção na boca.</li>
+<li>Prefira água e frutas; doces só nas refeições, nunca beliscados ao longo do dia.</li>
+</ul></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista avalia como os dentes e a mordida trabalham na mastigação e orienta a passagem de uma textura para a outra.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-verde" id="s7"><header class="cab"><span class="num">6</span><h2>Fala e comunicação</h2></header><div class="txt"><div class="qa"><p class="q">“Meu filho vai falar?”</p><p class="a">A grande maioria fala, cada um no seu tempo. A compreensão costuma vir antes e ser maior que a fala. Por isso, converse com ele desde o berço, olhando nos olhos.</p></div>
+<div class="qa"><p class="q">“O que a boca tem a ver com a fala?”</p><p class="a">A fala usa os mesmos músculos que mamam e mastigam. Lábios fracos, língua para frente, céu da boca estreito e mordida aberta mudam o som das palavras. Cuidar da boca é também cuidar da fala.</p></div>
+<div class="qa"><p class="q">“E se ele não falar bem?”</p><p class="a">Gestos, sinais (Libras) e figuras ajudam e não atrapalham a fala. Eles diminuem a frustração e abrem caminho para as palavras.</p></div>
+<div class="qa"><p class="q">“Preciso checar a audição?”</p><p class="a">Sim. Otites e perda auditiva são comuns na síndrome de Down e atrasam a fala. Faça o teste da orelhinha e os exames de audição que o pediatra pedir.</p></div>
+<h3>Brincadeiras que treinam a boca</h3>
+<ul>
+<li>Soprar bolhas de sabão, apitos e língua de sogra.</li>
+<li>Fazer caretas no espelho: bico, sorriso, bochecha cheia.</li>
+<li>Imitar sons de bichos e de carros.</li>
+<li>Cantar músicas com gestos.</li>
+</ul></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> A fala se apoia nos lábios, na língua, nos dentes e na mordida. O dentista cuida dessa estrutura para que a fala tenha uma boa base.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-azul" id="s8"><header class="cab"><span class="num">7</span><h2>Postura, rosto, mordida e sorriso</h2></header><div class="txt"><div class="qa"><p class="q">“Por que ele anda com a cabeça para frente e a boca aberta?”</p><p class="a">Postura e boca andam juntas. Músculos do pescoço e do tronco mais fracos e respiração pela boca puxam a cabeça para frente. O fisioterapeuta trabalha o corpo; o dentista e o fono trabalham a boca.</p></div>
+<div class="qa"><p class="q">“A mordida dele vai ficar torta?”</p><p class="a">É comum o osso de cima crescer menos que o de baixo. Isso pode causar:</p></div>
+<ul>
+<li>Dentes de baixo na frente dos de cima (classe III).</li>
+<li>Mordida cruzada dos lados.</li>
+<li>Mordida aberta na frente, onde a língua se apoia.</li>
+</ul>
+<div class="qa"><p class="q">“Dá para corrigir?”</p><p class="a">Muitas vezes, sim. O dentista OPNE observa o crescimento desde cedo e indica o momento certo para aparelhos que alargam o céu da boca ou orientam o crescimento, junto com o ortodontista.</p></div>
+<div class="qa"><p class="q">“Me preocupar com a estética é vaidade?”</p><p class="a">Não é. Um sorriso bonito e saudável ajuda na autoestima, na aceitação e na inclusão. Seu filho tem direito de gostar do próprio sorriso.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista acompanha o crescimento da face e da mordida e indica, no momento certo, a ortopedia e a ortodontia.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-amarelo" id="s9"><header class="cab"><span class="num">8</span><h2>Quando pensar em ortodontia?</h2></header><div class="txt"><p>A boca cresce junto com a criança. Acompanhar desde cedo faz diferença.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>O que acontece</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 a 3 meses</td>
+<td>O dentista avalia a respiração, a sucção, a posição da língua e as gengivas.</td>
+<td>Marque a primeira avaliação com a <strong>equipe da Dra. Aline antes dos 3 meses</strong>.</td>
+</tr>
+<tr>
+<td>A partir dos 3 meses</td>
+<td>Algumas vezes a língua fica muito tempo para fora, o lábio não fecha e o céu da boca é estreito.</td>
+<td>Depois da avaliação, a equipe pode indicar a <strong>placa palatina de memória</strong>, que estimula a língua e os lábios. Nem todo bebê precisa: quem decide é a avaliação.</td>
+</tr>
+<tr>
+<td>1 a 5 anos</td>
+<td>Os dentes de leite nascem mais tarde, entre 12 e 20 meses, e se completam entre 3 e 5 anos.</td>
+<td>Vá ao dentista <strong>pelo menos 2 vezes por ano</strong>. Se o céu da boca for estreito ou a mordida estiver cruzada, a equipe avalia o uso de <strong>expansor ou aparelho ortopédico</strong> e ensina exercícios para casa.</td>
+</tr>
+<tr>
+<td>6 a 9 anos</td>
+<td>O primeiro molar permanente nasce e começa a troca dos dentes, às vezes mais tarde.</td>
+<td>Faça a <strong>avaliação ortodôntica</strong>. Se faltar espaço ou a mordida não encaixar, a equipe indica, quando for o caso, <strong>expansor, placa ou aparelho</strong>.</td>
+</tr>
+<tr>
+<td>Adolescência e vida adulta</td>
+<td>A gengiva fica mais sensível e inflama com mais facilidade.</td>
+<td>Escovação caprichada e consultas regulares.</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h3>Fique de olho e leve ao dentista se perceber:</h3>
+<ul>
+<li>Boca aberta e respiração pela boca.</li>
+<li>Língua para fora com frequência.</li>
+<li>Dentes da frente que não se encostam (mordida aberta).</li>
+<li>Dentes de cima por dentro dos de baixo (mordida cruzada).</li>
+<li>Dentes muito apertados.</li>
+<li>Ranger os dentes.</li>
+</ul>
+<p><strong>Cada criança tem o seu tempo.</strong> Existem aparelhos para cada fase, e quem indica é o ortodontista, com um plano montado em equipe: dentista, fono, pediatra e família.</p></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista que acompanha desde cedo percebe as mudanças antes de virarem problema e indica o tratamento na hora certa.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-rosa" id="s10"><header class="cab"><span class="num">9</span><h2>Gengiva e higiene do dia a dia</h2></header><div class="txt"><div class="qa"><p class="q">“Por que a gengiva é o ponto mais importante?”</p><p class="a">Pessoas com síndrome de Down têm defesas diferentes contra as bactérias. Por isso a doença da gengiva (periodontal) aparece mais cedo e mais forte, às vezes já na adolescência. É a principal causa de perda de dentes no adulto com T21. A boa notícia: escovação diária e consultas regulares previnem.</p></div>
+<div class="qa"><p class="q">“Como limpo a boca do bebê?”</p></div>
+<ul>
+<li><strong>Antes dos dentes:</strong> gaze ou fralda limpa com água filtrada, uma vez ao dia, para acostumar ao toque.</li>
+<li><strong>Primeiro dente:</strong> escova macia e pasta com flúor (1.000 ppm ou mais), quantidade de um grão de arroz.</li>
+<li><strong>A partir dos 3 anos:</strong> quantidade de um grão de ervilha.</li>
+<li><strong>Fio dental:</strong> quando os dentes encostarem uns nos outros.</li>
+<li><strong>Sempre:</strong> um adulto escova ou revisa a escovação, pelo menos até a criança ter firmeza nas mãos, e muitas vezes por toda a vida.</li>
+</ul>
+<div class="qa"><p class="q">“E a pasta com xilitol? Qual é a melhor?”</p><p class="a">O <strong>flúor</strong> é o que protege os dentes de verdade e vem sempre em primeiro lugar. O <strong>xilitol</strong> é um adoçante que as bactérias da cárie não conseguem usar. Na pasta, ele é um reforço: em crianças, a pasta com flúor e xilitol reduziu um pouco mais a cárie do que a pasta só com flúor (cerca de 13% a menos), mas essa evidência ainda é fraca (revisão Cochrane, 2015).</p><p class="a">A melhor pasta é a que tem flúor e, se possível, também xilitol. No rótulo, procure:</p></div>
+<ul>
+<li><strong>Flúor de 1.000 a 1.500 ppm</strong> (aparece como fluoreto de sódio ou monofluorfosfato de sódio).</li>
+<li><strong>Xilitol</strong> na lista de ingredientes. Nos estudos, a pasta tinha 10% de xilitol.</li>
+<li><strong>Pasta “sem flúor”</strong>, mesmo com xilitol, não substitui a pasta com flúor.</li>
+<li>Leve a pasta que você usa na consulta: o dentista confere o rótulo e indica a melhor para o seu filho.</li>
+<li>Guarde produtos com xilitol longe de cachorros: para eles, o xilitol é tóxico.</li>
+</ul>
+<div class="qa"><p class="q">“Ele não deixa escovar. O que eu faço?”</p></div>
+<ul>
+<li>Escove sempre no mesmo horário e lugar, como um ritual.</li>
+<li>Use um quadro de rotina com figuras: escova, pasta, cuspir, sorrir.</li>
+<li>Cante uma música que dure o tempo da escovação.</li>
+<li>Deixe ele escovar o boneco ou escovar você primeiro.</li>
+<li>Posição segura: criança deitada no seu colo ou sentada à sua frente, com a cabeça apoiada.</li>
+<li>Elogie cada conquista.</li>
+</ul>
+<div class="qa"><p class="q">“A gengiva sangra quando escovo. Paro?”</p><p class="a">Não pare. Sangramento quase sempre é sinal de placa acumulada, e a escovação caprichada resolve em poucos dias. Se continuar, ou se aparecerem manchas roxas no corpo, procure o dentista e o pediatra.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> No consultório, o dentista ensina a escovação que funciona para o seu filho e faz a limpeza e a aplicação de flúor profissional.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-verde" id="s11"><header class="cab"><span class="num">10</span><h2>Quando a saúde do corpo conversa com a boca</h2></header><div class="txt"><div class="qa"><p class="q">“Ele tem problema no coração. Pode ir ao dentista?”</p><p class="a">Pode e deve. Uma boca saudável protege o coração. Leve os laudos e a lista de remédios em toda consulta: o dentista OPNE conversa com o cardiologista e decide se é preciso antibiótico antes de algum procedimento.</p></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>O que pode mudar na boca</th>
+<th>O que levar ao dentista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cardiopatia congênita</td>
+<td>Infecções da boca podem chegar ao coração</td>
+<td>Laudo do cardiologista; saber se há indicação de antibiótico preventivo</td>
+</tr>
+<tr>
+<td>Hipotireoidismo</td>
+<td>Dentes nascem mais tarde, língua mais volumosa</td>
+<td>Exames da tireoide em dia</td>
+</tr>
+<tr>
+<td>Imunidade mais baixa</td>
+<td>Gengivite e doença periodontal precoces, aftas, fungos</td>
+<td>Histórico de infecções frequentes</td>
+</tr>
+<tr>
+<td>Refluxo gastroesofágico</td>
+<td>Ácido desgasta o esmalte (erosão)</td>
+<td>Avisar sobre refluxo e vômitos</td>
+</tr>
+<tr>
+<td>Apneia do sono, amídalas grandes</td>
+<td>Respiração pela boca, boca seca, bruxismo, mordida alterada</td>
+<td>Resultado da polissonografia, avaliação do otorrino</td>
+</tr>
+<tr>
+<td>Instabilidade da coluna cervical</td>
+<td>Cuidado ao inclinar a cabeça na cadeira</td>
+<td>Raio-X ou orientação do ortopedista</td>
+</tr>
+<tr>
+<td>Uso contínuo de remédios</td>
+<td>Xaropes com açúcar e boca seca aumentam cárie</td>
+<td>Lista dos remédios; escovar depois de tomá-los</td>
+</tr>
+<tr>
+<td>Doença celíaca</td>
+<td>Manchas no esmalte e aftas</td>
+<td>Diagnóstico e dieta</td>
+</tr>
+</tbody>
+</table></div>
+<p class="alerta"><strong>Sinal de alerta:</strong> gengiva sangrando sem motivo, manchas roxas no corpo, palidez e cansaço fora do comum. Leve logo ao pediatra, porque podem ter outras causas que precisam ser investigadas.</p></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O dentista conversa com o pediatra, o cardiologista e os outros médicos para que o cuidado com a boca seja seguro.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-azul" id="s12"><header class="cab"><span class="num">11</span><h2>O dentista OPNE: um aliado da família</h2></header><div class="txt"><div class="qa"><p class="q">“O que é OPNE?”</p><p class="a">É a Odontologia para Pacientes com Necessidades Especiais, uma especialidade reconhecida pelo Conselho Federal de Odontologia. O especialista estudou a síndrome de Down, as doenças associadas e o jeito de atender cada pessoa no seu tempo.</p></div>
+<div class="qa"><p class="q">“Por que não qualquer dentista?”</p><p class="a">Qualquer dentista pode e deve atender seu filho. O especialista em OPNE soma o que a T21 pede a mais:</p></div>
+<ul>
+<li>Conhece o desenvolvimento da boca na síndrome e sabe o que é esperado e o que é alerta.</li>
+<li>Conversa com pediatra, cardiologista, fonoaudiólogo e fisioterapeuta.</li>
+<li>Adapta a consulta: tempo, linguagem simples, figuras, ambiente calmo.</li>
+<li>Faz a dessensibilização: visitas curtas para a criança conhecer o consultório sem medo.</li>
+<li>Sabe quando o tratamento precisa ser no hospital, com sedação ou anestesia geral.</li>
+<li>Ensina a família a cuidar em casa.</li>
+</ul>
+<div class="qa"><p class="q">“Quando ir pela primeira vez?”</p><p class="a">Nos primeiros meses de vida, de preferência antes do primeiro dente. Depois, a cada 3 a 6 meses, conforme o risco.</p></div>
+<div class="qa"><p class="q">“Meu filho vai chorar, vai ter medo.”</p><p class="a">O especialista está acostumado e não tem pressa. Prepare em casa: mostre fotos do consultório, brinque de dentista, leve o brinquedo preferido. Cada visita sem dor constrói confiança.</p></div>
+<p><strong>Leve sempre:</strong> caderneta de saúde, laudos, lista de remédios e suas dúvidas anotadas.</p></div><aside class="fale"><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-amarelo" id="s13"><header class="cab"><span class="num">12</span><h2>Uma fase de cada vez</h2></header><div class="txt"><p>O cuidado com a boca acompanha seu filho a vida toda, e muda em cada fase.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>A dúvida da mãe</th>
+<th>O que observar</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bebê (0 a 6 meses)</td>
+<td>"Ele vai conseguir mamar?"</td>
+<td>Pega, sucção, língua para fora, frênulo</td>
+<td>Amamentar, estimular o rosto, 1ª consulta OPNE e fono</td>
+</tr>
+<tr>
+<td>6 meses a 3 anos</td>
+<td>"Quando nasce o primeiro dente?"</td>
+<td>Atraso e ordem dos dentes, ronco, boca aberta</td>
+<td>Introduzir texturas, escovar com flúor, tirar a mamadeira noturna</td>
+</tr>
+<tr>
+<td>3 a 6 anos</td>
+<td>"Ele vai falar direito?"</td>
+<td>Mordida, fala, ranger de dentes</td>
+<td>Fono, brincadeiras de sopro, rotina de escovação com figuras</td>
+</tr>
+<tr>
+<td>6 a 12 anos</td>
+<td>"Por que o dente de leite não cai?"</td>
+<td>Troca dos dentes, falta de dentes, céu da boca estreito</td>
+<td>Radiografias, ortodontia preventiva, selantes</td>
+</tr>
+<tr>
+<td>Adolescência</td>
+<td>"Ele quer escovar sozinho, deixo?"</td>
+<td>Gengiva vermelha ou sangrando, mau hálito</td>
+<td>Incentivar autonomia e revisar a escovação; consultas a cada 3 meses</td>
+</tr>
+<tr>
+<td>Adulto</td>
+<td>"Ele vai perder os dentes?"</td>
+<td>Dentes moles, gengiva retraída, desgaste</td>
+<td>Limpeza profissional regular, cuidado com remédios e boca seca</td>
+</tr>
+<tr>
+<td>Pessoa idosa (envelhecimento mais cedo)</td>
+<td>"E quando eu não puder mais ajudar?"</td>
+<td>Mudanças de memória, dificuldade para engolir, próteses</td>
+<td>Escovação assistida, preparar cuidadores, adaptar a alimentação</td>
+</tr>
+</tbody>
+</table></div>
+<div class="qa"><p class="q">“Quem vai cuidar da boca dele quando eu não estiver aqui?”</p><p class="a">Esse é um dos medos mais profundos. Comece cedo: ensine a rotina a irmãos, cuidadores e escola, e registre por escrito como seu filho gosta de ser cuidado. O dentista OPNE pode ajudar a treinar quem vai continuar esse cuidado.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> Do bebê ao idoso, o dentista é quem acompanha a boca em todas as fases da vida.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-rosa" id="s14"><header class="cab"><span class="num">13</span><h2>Seus direitos</h2></header><div class="txt"><div class="qa"><p class="q">“O SUS atende meu filho no dentista?”</p><p class="a">Sim, de graça e com prioridade. O caminho é:</p></div>
+<ol>
+<li><strong>UBS (posto de saúde)</strong> com equipe de saúde bucal: consultas, prevenção e encaminhamentos.</li>
+<li><strong>CEO (Centro de Especialidades Odontológicas):</strong> atendimento especializado para pessoas com deficiência.</li>
+<li><strong>Hospital:</strong> tratamento com sedação ou anestesia geral, quando necessário.</li>
+</ol>
+<h3>O que a lei garante</h3>
+<ul>
+<li><strong>Lei Brasileira de Inclusão (Lei 13.146/2015):</strong> saúde integral e atendimento adaptado.</li>
+<li><strong>Atendimento prioritário (Lei 10.048/2000):</strong> em serviços públicos e privados.</li>
+<li><strong>Política Nacional de Saúde Bucal (Lei 14.572/2023):</strong> saúde bucal como parte do SUS.</li>
+<li><strong>Planos de saúde (Lei 9.656/1998):</strong> não podem recusar seu filho por ter deficiência.</li>
+<li><strong>BPC/LOAS:</strong> um salário mínimo mensal para a pessoa com deficiência de família de baixa renda, pedido no INSS e no CRAS.</li>
+<li><strong>Passe livre e outros benefícios:</strong> transporte, isenções e vagas, conforme as regras de cada programa.</li>
+</ul>
+<div class="qa"><p class="q">“Onde busco ajuda para garantir esses direitos?”</p><p class="a">CRAS, Defensoria Pública, Ministério Público e associações de famílias de pessoas com síndrome de Down. As regras podem mudar; confirme sempre na sua cidade.</p></div></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> O atendimento odontológico é um direito do seu filho. O dentista pode orientar sobre laudos, relatórios e encaminhamentos.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-verde" id="s15"><header class="cab"><span class="num">14</span><h2>Rotina e sinais de alerta</h2></header><div class="txt"><h3>Quadro de rotina diária</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ao acordar</td>
+<td>Escovar os dentes; lavar o nariz se estiver entupido</td>
+</tr>
+<tr>
+<td>Refeições</td>
+<td>Sentado, pés apoiados, lábios fechados para mastigar</td>
+</tr>
+<tr>
+<td>Depois do remédio</td>
+<td>Bochechar água ou escovar</td>
+</tr>
+<tr>
+<td>Brincadeira</td>
+<td>5 minutos de sopro, caretas ou músicas com a boca</td>
+</tr>
+<tr>
+<td>Antes de dormir</td>
+<td>Escovação caprichada com fio dental; nada de comer depois</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Leve ao dentista OPNE se notar</h3>
+<ul>
+<li class="chk">Gengiva vermelha, inchada ou sangrando.</li>
+<li class="chk">Dente escuro, mancha branca ou buraco.</li>
+<li class="chk">Dor, recusa de comer ou mastigar de um lado só.</li>
+<li class="chk">Mau hálito que não passa.</li>
+<li class="chk">Dente de leite que não cai com o permanente já nascendo.</li>
+<li class="chk">Ranger de dentes forte.</li>
+</ul>
+<h3>Leve ao pediatra se notar</h3>
+<ul>
+<li class="chk">Ronco, pausas na respiração ou boca sempre aberta ao dormir.</li>
+<li class="chk">Engasgos frequentes ao comer.</li>
+<li class="chk">Gengiva sangrando com manchas roxas no corpo.</li>
+<li class="chk">Cansaço ou falta de ar para mamar.</li>
+</ul></div><aside class="fale"><p><b>Na consulta com a equipe da Dra. Aline:</b> Viu algum sinal de alerta? Marque uma avaliação com o dentista. Quanto antes, mais simples costuma ser o cuidado.</p><p class="ctt">Dúvidas? Fale com a Dra. Aline Carneiro · WhatsApp <span class="nw">(62) 98124-4224</span> · Instagram <span class="nw">@draaline_carneiro</span></p></aside><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-azul" id="s16"><header class="cab"><span class="num">15</span><h2>Valores que sustentam a família</h2></header><div class="txt"><p>Cuidar da boca do seu filho é cuidar da vida inteira dele. Estes 12 valores, firmados na Palavra, ajudam a família a atravessar cada fase. Os versículos estão indicados por referência para você escolher a tradução da Bíblia.</p>
+<h3>Entender: abrir os olhos</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Na vida da família</th>
+<th>Palavra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inteligência</td>
+<td>Aprender sobre a síndrome. Conhecer é o primeiro jeito de cuidar.</td>
+<td>Provérbios 24:3-4</td>
+</tr>
+<tr>
+<td>Sabedoria</td>
+<td>Perguntar, buscar a equipe certa e decidir com calma.</td>
+<td>Tiago 1:5</td>
+</tr>
+<tr>
+<td>Servir</td>
+<td>Cuidar no detalhe: a mamada, a escova, a consulta marcada.</td>
+<td>Gálatas 5:13</td>
+</tr>
+<tr>
+<td>Relacionamento</td>
+<td>Ninguém cuida sozinho: pai, avós, irmãos, terapeutas, outras mães.</td>
+<td>Eclesiastes 4:9-10</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Acreditar: firmar o coração</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Na vida da família</th>
+<th>Palavra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fé</td>
+<td>Acreditar no potencial do seu filho antes de ver o resultado.</td>
+<td>Hebreus 11:1</td>
+</tr>
+<tr>
+<td>Amor</td>
+<td>Paciência com o tempo dele, que é diferente e é dele.</td>
+<td>1 Coríntios 13:4-7</td>
+</tr>
+<tr>
+<td>Exclusividade</td>
+<td>Manter o foco no que importa e não comparar seu filho com nenhum outro.</td>
+<td>Provérbios 4:25-26</td>
+</tr>
+<tr>
+<td>Prosperidade</td>
+<td>Saúde da boca, do corpo e da alma caminham juntas.</td>
+<td>3 João 1:2</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Fazer: colocar em prática</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Na vida da família</th>
+<th>Palavra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perdão</td>
+<td>Soltar a culpa que não é sua e os olhares que machucam.</td>
+<td>Efésios 4:32</td>
+</tr>
+<tr>
+<td>Verdade</td>
+<td>Buscar informação certa, com a equipe, e deixar os mitos de lado.</td>
+<td>João 8:32</td>
+</tr>
+<tr>
+<td>Honra</td>
+<td>Honrar a história da família e a dignidade do seu filho em cada fase.</td>
+<td>Romanos 12:10</td>
+</tr>
+<tr>
+<td>Disciplina</td>
+<td>A rotina de todo dia é o que transforma: escovar, respirar pelo nariz, exercitar a boca.</td>
+<td>Hebreus 12:11</td>
+</tr>
+</tbody>
+</table></div></div><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+<section class="sec c-verde" id="s17"><header class="cab"><h2>Fontes e aviso</h2></header><div class="txt"><p>Este guia orienta e acolhe, mas não substitui a consulta com a equipe que acompanha seu filho.</p>
+<ul>
+<li>Ministério da Saúde. Diretrizes de Atenção à Pessoa com Síndrome de Down, 2013.</li>
+<li>Ministério da Saúde. Guia de Atenção à Saúde Bucal da Pessoa com Deficiência, 2019.</li>
+<li>Ministério da Saúde. Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, 2019.</li>
+<li>American Academy of Pediatric Dentistry. Management of Dental Patients with Special Health Care Needs.</li>
+<li>American Academy of Pediatrics. Health Supervision for Children and Adolescents With Down Syndrome, 2022.</li>
+<li>Furlan RMMM, Almeida TDD, Pretti H. Revisão integrativa sobre a placa palatina de memória. Revista CEFAC, 2022.</li>
+<li>Lei 13.146/2015 (LBI), Lei 10.048/2000, Lei 14.572/2023, Lei 9.656/1998.</li>
+</ul></div><a class="topo-link" href="#sumario">Voltar ao sumário</a></section>
+</div></div>
+</main>
+
+<section class="notas g"><div class="col">
+  <h2>Minha equipe</h2>
+  <p>Quem cuida do meu filho, para ter tudo à mão.</p>
+  <div class="tab"><table class="form"><thead><tr><th>Profissional</th><th>Nome</th><th>Telefone</th></tr></thead><tbody><tr><td>Pediatra</td><td></td><td></td></tr><tr><td>Dentista OPNE</td><td></td><td></td></tr><tr><td>Ortodontista</td><td></td><td></td></tr><tr><td>Fonoaudiólogo</td><td></td><td></td></tr><tr><td>Fisioterapeuta</td><td></td><td></td></tr><tr><td>Otorrino</td><td></td><td></td></tr><tr><td>Cardiologista</td><td></td><td></td></tr><tr><td>Terapeuta ocupacional</td><td></td><td></td></tr><tr><td>Outro</td><td></td><td></td></tr><tr><td>Outro</td><td></td><td></td></tr></tbody></table></div>
+</div></section>
+<section class="notas g"><div class="col">
+  <h2>Registro de consultas</h2>
+  <p>Data, profissional, o que foi feito e o próximo retorno.</p>
+  <div class="tab"><table class="form"><thead><tr><th>Data</th><th>Profissional</th><th>O que foi feito</th><th>Retorno</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</div></section>
+<section class="notas g"><div class="col">
+  <h2>Minhas anotações</h2>
+  <p>Perguntas para a próxima consulta, datas e o que eu observei.</p>
+  <div class="linhas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></section>
+<section class="notas g"><div class="col">
+  <h2>Mais anotações</h2>
+  <div class="linhas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></section>
+<div class="contra-p">
+<footer class="contra g"><div class="col">
+  <div class="marca">T21<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+  <p>Este guia faz parte do método <b>Respirar Bem e Crescer Bem</b>, desenvolvido pela <b>Dra. Aline Carneiro</b>, ortodontista e dentista para pessoas com deficiência, CRO-GO 7889.</p>
+  <p class="assina">Motivos pra sorrir, uma fase de cada vez</p>
+  <small>Material educativo. Não substitui a consulta com a equipe que acompanha seu filho. Fotos publicadas com autorização da família.</small>
+</div></footer>
+<div class="meias" aria-hidden="true"><span></span><span></span></div>
+</div>
+<style>
+#s1 .eu{font:600 24px/1.2 var(--disp);margin:0 0 12px}
+.titulos{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.titulos li{background:#fff;border:2px solid var(--linha);border-radius:12px;padding:9px 12px;line-height:1.25}
+.titulos li b{display:block;font:600 17px var(--disp);color:var(--verde)}
+.titulos li span{font-size:13.5px;color:#4F5E5B}
+.titulos li.top{background:var(--verde);border-color:var(--verde)}.titulos li.top b{color:var(--amarelo);font-size:20px}.titulos li.top span{color:#E6EFEC}
+.vers{margin:14px 0 18px;padding:12px 16px;border-left:5px solid var(--amarelo);background:#FDF5D8;border-radius:0 12px 12px 0;font:italic 17px/1.5 var(--txt)}
+.vers cite{display:block;font:700 14px var(--txt);font-style:normal;margin-top:4px}
+.hist-t{font:600 22px var(--disp);color:var(--verde);margin:22px 0 4px}
+.mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;padding:14px 6px 8px;margin-bottom:12px}
+.pol{margin:0;background:#fff;padding:8px 8px 10px;border-radius:4px;box-shadow:0 6px 16px rgba(34,49,47,.18);transform:rotate(-2deg);position:relative}
+.pol:nth-child(even){transform:rotate(2.2deg)}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:18px;margin-left:-31px;background:rgba(242,194,48,.75);transform:rotate(-3deg)}
+.pol:nth-child(3n)::before{background:rgba(59,108,176,.55)}.pol:nth-child(3n+1)::before{background:rgba(217,102,126,.6)}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.pol.larga{grid-column:1/-1;transform:rotate(-1deg)}.pol.larga img{aspect-ratio:16/9}
+.pol.p-estudando img{aspect-ratio:auto;height:auto;object-fit:contain}.pol.p-dentista img{object-position:30% 50%}
+.pol.nota{display:flex;flex-direction:column;justify-content:center;gap:10px;background:#FDF5D8;padding:18px 14px;text-align:center}.pol.nota p{margin:0;font:600 18px/1.3 var(--disp);color:var(--verde)}.pol.nota b{font:600 28px "Caveat",cursive;color:var(--rosa)}@media print{.pol.nota{padding:4mm 3mm}.pol.nota p{font-size:10pt}.pol.nota b{font-size:15pt}}
+.pol figcaption{text-align:center;padding-top:6px;line-height:1.1}
+.pol figcaption b{display:block;font:600 26px "Caveat",cursive;color:var(--grafite)}
+.pol figcaption span{font-size:13px;color:#5A6B68}
+@media print{#s1 .eu{font-size:15pt;margin-bottom:2mm}.titulos{grid-template-columns:1fr 1fr;gap:1.5mm;margin-bottom:3mm}.titulos li{padding:1.5mm 2.5mm;border-width:1px}.titulos li b{font-size:10.5pt}.titulos li.top b{font-size:12pt}.titulos li span{font-size:8pt}
+.vers{font-size:10pt;margin:2.5mm 0;padding:2mm 3mm}.vers cite{font-size:8.5pt}.hist-t{font-size:13pt;margin:3mm 0 1mm;break-after:avoid}
+.mural{gap:5mm 4mm;padding:3mm 2mm}.pol{padding:1.6mm 1.6mm 2mm;break-inside:avoid;box-shadow:0 1mm 2.5mm rgba(34,49,47,.2)}.pol figcaption b{font-size:15pt}.pol figcaption span{font-size:7.5pt}.pol::before{width:12mm;height:3.5mm;top:-1.8mm;margin-left:-6mm}}
+</style><style>
+.capa .capa-foto{margin:0 0 28px;justify-self:end;width:clamp(240px,40vw,380px);text-align:center}
+.capa .capa-foto img{width:100%;height:auto;border-radius:20px;border:6px solid #FFFDF8;box-shadow:0 14px 30px rgba(0,0,0,.28);background:none}
+.capa .capa-foto figcaption{font:600 24px "Caveat",cursive;color:var(--amarelo);margin-top:6px}
+@media(max-width:700px){.capa .capa-foto{justify-self:center;width:min(100%,380px);margin-top:6px}}
+@media print{.capa .capa-foto{width:72mm;justify-self:center;margin:0 0 8mm}.capa .capa-foto img{width:100%;border-width:1.6mm}.capa .capa-foto figcaption{font-size:15pt}}
+</style><style>.fale{margin:22px 0 6px;padding:14px 16px;border-radius:14px;background:var(--tint,#E6EFEC);border:2px solid var(--c,#3E605C)}.fale p{margin:0}.fale p+p{margin-top:8px}.fale .ctt{font-size:15px;color:var(--ink,#3E605C);font-weight:700}.fale .nw{white-space:nowrap}@media print{.fale{break-inside:avoid;margin:3mm 0;padding:2.5mm 3mm}.fale .ctt{font-size:9pt}}</style><style>.dent{font-weight:700;letter-spacing:.02em}
+.capa-foto.car{width:clamp(220px,30vw,320px)}
+.capa-foto.car img{background:#FFFDF8;border-radius:50%;aspect-ratio:1}
+@media print{.capa-foto.car{width:50mm;margin-bottom:4mm}}
+
+.capa-foto .cred{display:block;font:700 15px/1.35 "Atkinson Hyperlegible",sans-serif;color:#FFFDF8;margin-top:4px;letter-spacing:.01em}
+@media print{.capa-foto .cred{font-size:9.5pt;white-space:nowrap}}
+</style>
+<script>{const R=/\b(dentistas?)\b/gi,fix=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("script,style,title,textarea,option,.dent"))return 2;R.lastIndex=0;return R.test(n.data)?1:2}}),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const f=document.createDocumentFragment(),t=n.data;let i=0;t.replace(R,(m,g,o)=>{f.append(t.slice(i,o));const s=document.createElement("strong");s.className="dent";s.textContent=m.toUpperCase();f.append(s);i=o+m.length;return m});f.append(t.slice(i));n.replaceWith(f)})};fix(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1){if(!x.classList.contains("dent"))fix(x)}else if(x.nodeType===3&&x.parentElement)fix(x.parentElement)}))).observe(document.body,{childList:true,subtree:true})}</script>

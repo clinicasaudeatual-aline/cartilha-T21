@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão T21 Sorrir</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
+<style>
+/* VOICE everyday, acolhedor: a caderneta que a mãe ganha na maternidade
+   IDEA cartão de nascimento / caderneta de saúde da identidade T21 Motivos pra Sorrir
+   PICTURE o caminho da vida desenhado com 7 paradas, cada uma mostra quanto já foi marcado
+   COLOUR papel #FFFDF8, grafite, verde do avental dominante, amarelo, azul e rosa por fase
+   TYPE Fredoka nos títulos + Atkinson Hyperlegible no texto, Caveat para a assinatura
+   LAYOUT faixa verde com marca e caricatura; caminho em largura total; abaixo a lista da parada escolhida; no celular empilha */
+:root{color-scheme:light;--papel:#FFFDF8;--grafite:#22312F;--avental:#3E605C;--azul:#3B6CB0;--amarelo:#F2C230;--rosa:#D9667E;--pessego:#F2C9B0;--linha:#D9E2DF;--suave:#EEF3F1;--disp:"Fredoka","Nunito",system-ui,sans-serif;--txt:"Atkinson Hyperlegible","Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--papel)}
+body{color:var(--grafite);font:17px/1.55 var(--txt);margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+.topo{background:var(--avental);color:var(--papel);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,3.5vw,40px));padding-bottom:0}
+.topo .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.marca{display:flex;align-items:flex-start;gap:6px;font-family:var(--disp);font-weight:700;font-size:58px;line-height:.85}
+.dots{display:grid;gap:5px;padding-top:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.d1{background:var(--azul)}.d2{background:var(--amarelo)}.d3{background:var(--rosa)}
+.topo h1{font-size:clamp(30px,5vw,46px);margin-top:14px}
+.metodo{margin:8px 0 0;max-width:46ch;color:#E6EFEC}
+.metodo b{color:#fff}
+.assina{font-family:"Caveat",cursive;font-size:28px;color:var(--amarelo);margin:6px 0 18px}
+.topo img{width:clamp(120px,18vw,190px);display:block;align-self:end;border-radius:14px 14px 0 0}
+.meias{height:12px;display:grid;grid-template-columns:1fr 1fr}
+.meias span:first-child{background:repeating-linear-gradient(90deg,#E5484D 0 14px,#F59A23 14px 28px,var(--amarelo) 28px 42px,#4FAE5B 42px 56px,var(--azul) 56px 70px,#7B5CB8 70px 84px)}
+.meias span:last-child{background-color:#fff;background-image:radial-gradient(circle,#E5484D 3px,transparent 3.5px),radial-gradient(circle,var(--azul) 3px,transparent 3.5px),radial-gradient(circle,#4FAE5B 3px,transparent 3.5px);background-size:30px 12px;background-position:4px 0,14px 0,24px 0}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px;margin-bottom:8px}
+.ficha label{display:grid;gap:4px;font-weight:700;font-size:15px;color:var(--avental)}
+.ficha input{font:16px var(--txt);padding:10px 12px;border:1.5px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite)}
+.ficha input:focus{outline:3px solid var(--amarelo);border-color:var(--avental)}
+.caminho h2{font-size:clamp(24px,3.4vw,32px);color:var(--avental)}
+.caminho p.sub{margin:6px 0 0;max-width:60ch}
+.fig{position:relative;height:250px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .stop{cursor:pointer}
+.fig .stop:focus{outline:none}
+.fig .stop:focus-visible circle.anel{stroke:var(--grafite);stroke-width:4}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.abas button{font:600 15px var(--disp);border:1.5px solid var(--avental);color:var(--avental);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.abas button[aria-pressed=true]{background:var(--avental);color:#fff}
+.painel{border-radius:18px;background:#fff;border:1px solid var(--linha);padding:clamp(18px,3vw,30px);display:grid;gap:18px;border-top:10px solid var(--cor,var(--avental))}
+.painel header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.painel h3{font-size:clamp(24px,3.2vw,32px);color:var(--avental)}
+.conta{font-weight:700;color:var(--avental);white-space:nowrap}
+.barra{height:10px;border-radius:5px;background:var(--suave);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--cor,var(--avental));transition:width .3s}
+.grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px}
+.grupo h4{font:600 18px var(--disp);color:var(--avental);margin:0 0 6px}
+.grupo ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer}
+.item:hover{background:var(--suave)}
+.item input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--avental);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.item input:checked{background:var(--avental)}
+.item input:checked::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.item input:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.item input:checked + span{color:#5B6B68;text-decoration:line-through;text-decoration-color:var(--avental)}
+.alerta{border-left:6px solid var(--rosa);background:#FCEEF1;border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px}
+.rod{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:var(--avental);padding-top:16px}
+.rod button{font:600 14px var(--disp);background:none;border:1.5px solid var(--rosa);color:#A33E56;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.confirma{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nota{font-size:14px;color:#4C5D5A;max-width:70ch}
+@media(max-width:600px){.marca{font-size:46px}.topo img{width:110px}.fig{height:300px}}
+@page{size:A5;margin:10mm}
+@media print{
+  html,body{background:#fff}
+  body{font-size:14px}
+  .band{padding-left:0;padding-right:0;padding-block:6px}
+  .topo{background:#fff;color:var(--grafite);padding-top:0}
+  .topo .in{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .marca{font-size:72px;justify-content:center}
+  .topo h1{font-size:34px;color:var(--avental)}
+  .metodo{margin-inline:auto;color:var(--grafite);font-size:15px}.metodo b{color:var(--grafite)}
+  .assina{color:var(--avental);font-size:30px}
+  .topo img{width:130px;border-radius:12px}
+  .assina{margin:2px 0 4px}
+  .ficha input::-webkit-calendar-picker-indicator{display:none}
+  .ficha{gap:10px}
+  .meias{margin-block:8px}
+  .ficha{grid-template-columns:1fr;gap:16px;margin-top:12px}
+  .ficha label{font-size:15px}
+  .ficha input{border:none;border-bottom:1.5px solid var(--grafite);border-radius:0;background:transparent;padding:14px 0 2px;color:transparent}
+  .ficha input::placeholder{color:transparent}
+  .caminho,.abas,.rod button,.confirma,.barra,.conta,.nota{display:none!important}
+  .painel,.painel[hidden]{display:grid!important;break-before:page;page-break-before:always;border:none;border-top:12px solid var(--cor);border-radius:0;padding:12px 0 0;gap:12px}
+  .painel h3{font-size:30px}
+  .grupos{grid-template-columns:1fr;gap:12px}
+  .grupo h4{font-size:19px}
+  .item{padding:5px 0;gap:10px;font-size:15px;line-height:1.35}
+  .item input{width:18px;height:18px;border-radius:5px;margin-top:1px}
+  header,.meias,main,main>section:first-child{break-before:avoid;break-after:auto}
+  .topo,.topo .in{display:block}
+  .topo .in>div{text-align:center}
+  .topo img{margin:4px auto 0}
+  .marca{display:inline-flex}
+  .rod{break-before:avoid;font-size:12px}
+}
+</style>
+
+<header class="band topo">
+  <div class="in">
+    <div>
+      <div class="marca">T21<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <h1>Cartão de Saúde Bucal</h1>
+      <p class="metodo">Este checklist faz parte do método <b>Respirar Bem e Crescer Bem</b>, desenvolvido pela Dra. Aline Carneiro. CRO-GO 7889.</p>
+      <p class="assina">Motivos pra sorrir, uma fase de cada vez</p>
+    </div>
+    <img src="caricatura.jpg" alt="Caricatura da Dra. Aline Carneiro de avental verde e óculos rosa, com o dentinho de capa amarela">
+  </div>
+</header>
+<div class="meias" aria-hidden="true"><span></span><span></span></div>
+
+<main>
+  <section class="band">
+    <div class="in">
+      <form class="ficha" id="ficha" autocomplete="off">
+        <label for="nome">Nome<input id="nome" name="nome" placeholder="Nome da criança ou da pessoa"></label>
+        <label for="nasc">Data de nascimento<input id="nasc" name="nasc" type="date"></label>
+        <label for="dentista">Dentista OPNE<input id="dentista" name="dentista" placeholder="Nome e telefone"></label>
+      </form>
+    </div>
+  </section>
+
+  <section class="band caminho" style="padding-top:0">
+    <div class="in">
+      <h2>O caminho do sorriso</h2>
+      <p class="sub">Toque em uma parada para ver o que cuidar naquela fase. O círculo enche conforme você marca os itens.</p>
+      <div class="fig" id="fig" role="group" aria-label="Fases da vida"></div>
+      <div class="abas" id="abas"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="in" id="paineis"></div>
+    <div class="in rod">
+      <span>Fontes: SBP 2023, Ministério da Saúde 2019 e AAP 2022. As idades são referências; a equipe ajusta o plano.</span>
+      <span class="confirma" id="zona"><button type="button" id="zerar">Limpar marcações</button></span>
+    </div>
+    <p class="in nota">As marcações ficam salvas só neste aparelho. Para imprimir, use a opção Imprimir do navegador: o cartão sai com todas as fases abertas.</p>
+  </section>
+</main>
+
+<script>
+{
+const F=[
+{id:"sempre",curto:"Sempre",nome:"Em toda consulta",cor:"#3E605C",road:false,g:[
+["Levar",["Caderneta de saúde e laudos recentes (coração, tireoide, sono, audição)","Lista de remédios, incluindo xaropes e vitaminas","Orientação do cardiologista sobre antibiótico antes de procedimentos, se houver cardiopatia","Informação sobre o pescoço (coluna cervical), se já investigada","Dúvidas anotadas e o brinquedo que acalma"]],
+["Conversar sobre",["Sono: ronco, pausas, boca aberta, agitação","Alimentação: engasgos, texturas, mastigação","Escovação em casa e o que está difícil","Mudanças recentes de saúde ou de rotina"]]]},
+{id:"f1",curto:"0–6m",nome:"0 a 6 meses",cor:"#3B6CB0",road:true,g:[
+["Boca e dentes",["Primeira consulta com dentista OPNE, de preferência antes dos 3 meses","Teste da linguinha","Avaliação de respiração, sucção, língua, lábios e céu da boca","Decisão da equipe sobre a Placa Palatina de Memória, se indicada","Estimulação do rosto e da boca ensinada à família","Gengiva limpa com gaze úmida uma vez ao dia"]],
+["Funções",["Amamentação acompanhada: bebê mais sentadinho e queixo apoiado","Fono e fisioterapia (estimulação precoce) iniciadas","Lavagem nasal com soro, se orientada","Sono observado: ronco, pausas, boca aberta"]],
+["Exames",["Teste da orelhinha e BERA, conforme o pediatra","Ecocardiograma","Teste do pezinho e tireoide ao nascer e aos 6 meses","Hemograma e visão aos 6 meses"]]]},
+{id:"f2",curto:"6m–2a",nome:"6 meses a 2 anos",cor:"#C99A12",road:true,g:[
+["Boca e dentes",["Dentista a cada 6 meses","Primeiro dente anotado (na SD é comum entre 12 e 20 meses)","Escova macia e pasta com flúor, grão de arroz","Adulto escova duas vezes ao dia, a última antes de dormir","Sem mamadeira para dormir"]],
+["Funções",["Introdução alimentar aos 6 meses, de amassado para pedaços","Copo aberto ou com canudo no lugar da mamadeira","Sentado com pés apoiados nas refeições","Brincadeiras de sopro, caretas e sons"]],
+["Exames",["Tireoide, hemograma, visão e audição aos 12 meses","Triagem de doença celíaca aos 2 anos"]]]},
+{id:"f3",curto:"2–6a",nome:"2 a 6 anos",cor:"#D9667E",road:true,g:[
+["Boca e dentes",["Dentista a cada 6 meses, com flúor e selantes","Pasta com flúor, grão de ervilha, a partir dos 3 anos","Fio dental quando os dentes encostarem","Avaliação da mordida e do céu da boca com o ortodontista","Ranger de dentes observado"]],
+["Funções",["Mastigação de alimentos firmes, lábios fechados","Fala acompanhada pela fono","Postura acompanhada pela fisioterapia","Quadro de rotina com figuras para escovar"]],
+["Exames",["Polissonografia entre 3 e 5 anos, ou antes se houver ronco","Otorrino se respirar pela boca","Raio-X da coluna cervical por volta dos 3 anos","Tireoide, hemograma, visão e audição anuais"]]]},
+{id:"f4",curto:"6–12a",nome:"6 a 12 anos",cor:"#4F8A5B",road:true,g:[
+["Boca e dentes",["Dentista a cada 6 meses","Troca dos dentes acompanhada (permanentes por volta dos 8 a 9 anos)","Radiografia para ver dentes que não se formaram","Dente de leite que não cai avaliado","Selantes nos molares permanentes","Plano ortodôntico definido com a equipe do sono e o otorrino"]],
+["Autonomia",["Criança escova e o adulto revisa","Escola sabe da escovação após o lanche"]],
+["Exames",["Tireoide, hemograma, visão e audição anuais","Nova polissonografia se o ronco voltar"]]]},
+{id:"f5",curto:"12–19a",nome:"Adolescência",cor:"#3B6CB0",road:true,g:[
+["Boca e dentes",["Dentista a cada 3 a 6 meses, conforme o risco da gengiva","Gengiva examinada em toda consulta","Limpeza profissional regular","Contenção planejada ao fim da ortodontia"]],
+["Autonomia",["Escovação independente, com revisão","Escova elétrica ou cabo adaptado, se ajudar","Adolescente participa das decisões sobre o sorriso"]],
+["Exames",["Tireoide e hemograma anuais","Visão e audição a cada 2 anos","Glicemia e colesterol a cada 5 anos"]]]},
+{id:"f6",curto:"Adulto",nome:"Vida adulta",cor:"#C99A12",road:true,g:[
+["Boca e dentes",["Limpeza profissional a cada 3 a 6 meses","Tratamento da gengiva adaptado e frequente","Boca seca e efeito dos remédios avaliados","Prótese ou implante planejado quando faltar dente"]],
+["Respiração e sono",["Rastreio de apneia, mesmo sem ronco","CPAP ou aparelho de avanço mandibular, se indicado"]],
+["Cuidado",["Cuidadores treinados na rotina de higiene","Forma preferida de ser cuidado escrita"]]]},
+{id:"f7",curto:"Envelhecer",nome:"Envelhecimento",cor:"#D9667E",road:true,g:[
+["Cuidado",["Escovação assistida por cuidador treinado","Consultas mais frequentes se precisar de ajuda","Prótese limpa todo dia","Dificuldade para engolir avaliada pela fono","Mudanças de memória comunicadas ao médico","Dor investigada se recusar comida"]]]},
+{id:"alerta",curto:"Alerta",nome:"Sinais de alerta",cor:"#A33E56",road:false,g:[
+["Procurar o dentista",["Gengiva vermelha, inchada ou sangrando","Dente escuro, mancha branca ou buraco","Dor ou recusa de mastigar","Mau hálito que não passa","Ferida na boca por mais de 2 semanas"]],
+["Procurar o médico",["Ronco, pausas ou boca aberta ao dormir","Sonolência ou cansaço de dia","Engasgos frequentes","Gengiva sangrando com manchas roxas no corpo","Dor no pescoço ou fraqueza nos braços"]]]}
+];
+const KEY="t21-cartao-v1";
+let st={marc:{},ficha:{},ativa:"f1"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const ids=f=>f.g.flatMap((g,gi)=>g[1].map((_,ii)=>f.id+"-"+gi+"-"+ii));
+const prog=f=>{const a=ids(f);return [a.filter(k=>st.marc[k]).length,a.length]};
+
+const paineis=document.getElementById("paineis");
+paineis.innerHTML=F.map(f=>`<article class="painel" id="p-${f.id}" style="--cor:${f.cor}" hidden>
+<header><h3>${esc(f.nome)}</h3><span class="conta" data-conta="${f.id}"></span></header>
+<div class="barra"><i data-barra="${f.id}"></i></div>
+${f.id==="alerta"?'<p class="alerta">Marque o que você notou e leve esta lista para a consulta.</p>':""}
+<div class="grupos">${f.g.map((g,gi)=>`<div class="grupo"><h4>${esc(g[0])}</h4><ul>${g[1].map((t,ii)=>{const k=f.id+"-"+gi+"-"+ii;return `<li><label class="item"><input type="checkbox" id="c-${k}" data-k="${k}"><span>${esc(t)}</span></label></li>`}).join("")}</ul></div>`).join("")}</div>
+</article>`).join("");
+paineis.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!st.marc[c.dataset.k];c.addEventListener("change",()=>{if(c.checked)st.marc[c.dataset.k]=1;else delete st.marc[c.dataset.k];salvar();atualiza()})});
+
+const abas=document.getElementById("abas");
+abas.innerHTML=F.map(f=>`<button type="button" data-f="${f.id}">${esc(f.road?f.nome:f.nome)}</button>`).join("");
+abas.addEventListener("click",e=>{const b=e.target.closest("button");if(b)ativar(b.dataset.f)});
+
+function ativar(id){st.ativa=id;salvar();F.forEach(f=>{document.getElementById("p-"+f.id).hidden=f.id!==id});abas.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===id));desenha()}
+
+const fig=document.getElementById("fig");
+const desenha=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,est=F.filter(f=>f.road),n=est.length;
+  const m=Math.max(30,W*.06),y0=H*.32,y1=H*.68;
+  const pts=est.map((_,i)=>[m+(W-2*m)*i/(n-1),i%2?y1:y0]);
+  let d=`M${pts[0][0]-m*.8} ${pts[0][1]+30}`;
+  pts.forEach((p,i)=>{if(i===0){d+=` Q${p[0]-m*.3} ${p[1]} ${p[0]} ${p[1]}`;return}const q=pts[i-1],mx=(q[0]+p[0])/2;d+=` C${mx} ${q[1]} ${mx} ${p[1]} ${p[0]} ${p[1]}`});
+  const r=Math.max(16,Math.min(26,(W-2*m)/(n-1)*.3));
+  const C=2*Math.PI*(r+5);
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="false">
+<path d="${d}" fill="none" stroke="#D7CFC2" stroke-width="${r*1.6}" stroke-linecap="round"/>
+<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+${est.map((f,i)=>{const[x,y]=pts[i],[a,t]=prog(f),on=st.ativa===f.id,ly=i%2?y+r+26:y-r-14;
+return `<g class="stop" tabindex="0" role="button" aria-label="${esc(f.nome)}: ${a} de ${t} marcados" data-f="${f.id}">
+<circle cx="${x}" cy="${y}" r="${r+5}" fill="#fff" stroke="${on?f.cor:"#E6E0D6"}" stroke-width="${on?4:2}" class="anel"/>
+<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="${f.cor}" stroke-width="5" stroke-dasharray="${C*a/t} ${C}" transform="rotate(-90 ${x} ${y})" stroke-linecap="round"/>
+<circle cx="${x}" cy="${y}" r="${r-3}" fill="${f.cor}"/>
+<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="14" fill="#fff">${a}/${t}</text>
+<text x="${x}" y="${ly}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="${on?700:600}" font-size="${W<520?13:15}" fill="#22312F" style="paint-order:stroke;stroke:#FFFDF8;stroke-width:4px">${esc(f.curto)}</text></g>`}).join("")}
+</svg>`;
+  fig.querySelectorAll(".stop").forEach(g=>{g.addEventListener("click",()=>ativar(g.dataset.f));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ativar(g.dataset.f)}})});
+};
+const ro=new ResizeObserver(desenha);ro.observe(fig);
+
+function atualiza(){F.forEach(f=>{const[a,t]=prog(f);document.querySelector(`[data-conta="${f.id}"]`).textContent=`${a} de ${t} marcados`;document.querySelector(`[data-barra="${f.id}"]`).style.width=(100*a/t)+"%"});desenha()}
+
+const ficha=document.getElementById("ficha");
+["nome","nasc","dentista"].forEach(k=>{const el=document.getElementById(k);el.value=st.ficha[k]||"";el.addEventListener("input",()=>{st.ficha[k]=el.value;salvar()})});
+ficha.addEventListener("submit",e=>e.preventDefault());
+
+const zona=document.getElementById("zona");
+const botaoZerar=()=>{zona.innerHTML='<button type="button" id="zerar">Limpar marcações</button>';document.getElementById("zerar").addEventListener("click",()=>{zona.innerHTML='<span>Apagar todas as marcações?</span><button type="button" id="sim">Sim, limpar</button><button type="button" id="nao">Cancelar</button>';document.getElementById("sim").addEventListener("click",()=>{st.marc={};salvar();paineis.querySelectorAll("input[data-k]").forEach(c=>c.checked=false);atualiza();botaoZerar()});document.getElementById("nao").addEventListener("click",botaoZerar)})};
+botaoZerar();
+
+ativar(F.some(f=>f.id===st.ativa)?st.ativa:"f1");
+atualiza();
+}
+</script>
+<style>.dent{font-weight:700;letter-spacing:.02em}</style>
+<script>{const R=/\b(dentistas?)\b/gi,fix=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("script,style,title,textarea,option,.dent"))return 2;R.lastIndex=0;return R.test(n.data)?1:2}}),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const f=document.createDocumentFragment(),t=n.data;let i=0;t.replace(R,(m,g,o)=>{f.append(t.slice(i,o));const s=document.createElement("strong");s.className="dent";s.textContent=m.toUpperCase();f.append(s);i=o+m.length;return m});f.append(t.slice(i));n.replaceWith(f)})};fix(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1){if(!x.classList.contains("dent"))fix(x)}else if(x.nodeType===3&&x.parentElement)fix(x.parentElement)}))).observe(document.body,{childList:true,subtree:true})}</script>
